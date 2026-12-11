@@ -251,9 +251,9 @@
 
         /* Evidence strip */
         .proof-band { background: var(--deep); color: #edf4ed; }
-        .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding: 29px 0; }
+        .proof-grid { display: grid; grid-template-columns: repeat(2, 1fr); padding: 29px 0; }
         .proof-item { padding: 4px 26px; border-right: 1px solid #355052; }
-        .proof-item:first-child { padding-left: 0; }
+        .proof-item:first-child { padding-left: 0; border-right: 1px solid #355052; }
         .proof-item:last-child { border: 0; }
         .proof-number { font-size: clamp(1.7rem, 3vw, 2.45rem); font-weight: 600; letter-spacing: -.07em; line-height: 1; }
         .proof-number span { color: var(--signal); }
@@ -495,10 +495,8 @@
             .pipeline-detail { font-size: 8px; }
             .proof-grid { grid-template-columns: repeat(2, 1fr); padding: 21px 0; }
             .proof-item { padding: 12px 14px; border-right: 0; }
-            .proof-item:nth-child(odd) { padding-left: 0; border-right: 1px solid #355052; }
-            .proof-item:nth-child(even) { padding-right: 0; }
-            .proof-item:nth-child(-n+2) { border-bottom: 1px solid #355052; }
-            .proof-item:nth-child(n+3) { padding-bottom: 2px; }
+            .proof-item:first-child { padding-left: 0; border-right: 1px solid #355052; }
+            .proof-item:last-child { padding-right: 0; }
             .work-section, .capabilities-section, .about-section { padding: 83px 0; }
             .section-heading-row { display: block; margin-bottom: 30px; }
             .section-heading-row .section-intro { margin-top: 15px; }
@@ -601,9 +599,7 @@
 
         <section class="proof-band" aria-label="Selected portfolio metrics">
             <div class="proof-grid wrap">
-                <div class="proof-item"><div class="proof-number">800<span>+</span></div><div class="proof-label">Events analyzed</div></div>
                 <div class="proof-item"><div class="proof-number">Top 1<span>%</span></div><div class="proof-label">TryHackMe ranking</div></div>
-                <div class="proof-item"><div class="proof-number">50<span>+</span></div><div class="proof-label">Phishing scenarios tested</div></div>
                 <div class="proof-item"><div class="proof-number">9<span>+</span></div><div class="proof-label">Security certifications</div></div>
             </div>
         </section>
@@ -646,7 +642,7 @@
                         <h3>XSiem — detection engineering from the ground up.</h3>
                         <p>Built a Wazuh-based SIEM, mapped detection rules to MITRE ATT&amp;CK, and simulated adversarial activity to validate detection coverage. React and OpenSearch dashboards support alert investigation and compliance reporting.</p>
                         <div class="case-label">Evidence</div>
-                        <p>Ingested and analyzed 800+ security events; tested SSH brute force, port scanning, and lateral movement scenarios.</p>
+                        <p>Analyzed security events and tested SSH brute force, port scanning, and lateral movement to validate detection coverage.</p>
                         <div class="tags"><span class="tag">Wazuh</span><span class="tag">Docker</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">OpenSearch</span></div>
                         <a class="case-link" href="https://github.com/Muhammed-Sakir-k/xsiem" target="_blank" rel="noreferrer">View XSiem on GitHub <span aria-hidden="true">&nearr;</span></a>
                     </article>
@@ -670,7 +666,7 @@
                     <article class="case case-wide reveal">
                         <div class="case-topline"><span class="case-index">CASE 05</span><span class="case-type">Browser / Threat detection</span></div>
                         <h3>PhishAlert — surface phishing behavior in real time.</h3>
-                        <p>A browser extension for detecting phishing indicators, credential harvesting, and malicious script injection. Validated across 50+ simulated adversarial scenarios.</p>
+                        <p>A browser extension that surfaces phishing indicators, credential-harvesting attempts, and malicious script injection.</p>
                         <div class="tags"><span class="tag">JavaScript</span><span class="tag">Chrome Extension API</span><span class="tag">IOC analysis</span></div>
                         <a class="case-link" href="https://github.com/Muhammed-Sakir-k/PhishAlert" target="_blank" rel="noreferrer">View PhishAlert <span aria-hidden="true">&nearr;</span></a>
                     </article>
