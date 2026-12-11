@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammed Sakir K — root@security</title>
+    <title>Muhammed Sakir K — Cybersecurity & AI Security</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,16 +24,16 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        void: '#f8f8f8',
-                        panel: '#ffffff',
-                        panel2: '#ffffff',
-                        line: '#e0e0e0',
-                        ink: '#222222',
-                        dim: '#4f4f4f',
-                        signal: '#02b7ea',
-                        signal2: '#9ecc3b',
-                        threat: '#4f4f4f',
-                        warn: '#ffd244',
+                        void: '#0b0f14',
+                        panel: '#111820',
+                        panel2: '#151f29',
+                        line: '#293541',
+                        ink: '#edf3f7',
+                        dim: '#9aaab6',
+                        signal: '#63d8e6',
+                        signal2: '#b7e58a',
+                        threat: '#ff7b78',
+                        warn: '#f3c878',
                     },
                 }
             }
@@ -48,42 +48,9 @@
             color: #222222;
             font-family: 'Inter', sans-serif;
             overflow-x: hidden;
-            cursor: none;
-        }
-        @media (pointer: coarse) {
-            body { cursor: auto; }
         }
 
         ::selection { background: #02b7ea; color: #222222; }
-
-        /* ---------- Custom cursor ---------- */
-        .cur-dot, .cur-ring {
-            position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
-            transform: translate(-50%, -50%);
-            border-radius: 9999px;
-        }
-        .cur-dot { width: 5px; height: 5px; background: #02b7ea; }
-        .cur-ring {
-            width: 30px; height: 30px; border: 1px solid rgba(2,183,234,0.5);
-            transition: width .18s ease, height .18s ease, border-color .18s ease, background .18s ease;
-        }
-        .cur-ring.active { width: 54px; height: 54px; border-color: #9ecc3b; background: rgba(158,204,59,0.08); }
-        @media (pointer: coarse) { .cur-dot, .cur-ring { display: none; } }
-
-        /* ---------- Background canvas + overlays ---------- */
-        #net-canvas { position: fixed; inset: 0; z-index: -3; opacity: .18; }
-        .vignette {
-            position: fixed; inset: 0; z-index: -2; pointer-events: none;
-            background: radial-gradient(ellipse at center, transparent 35%, #f8f8f8 92%);
-        }
-        .scanlines {
-            position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .12;
-            background: repeating-linear-gradient(to bottom, rgba(34,34,34,0.025) 0px, rgba(34,34,34,0.025) 1px, transparent 1px, transparent 3px);
-        }
-        .grain {
-            position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .02; mix-blend-mode: multiply;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        }
 
         /* ---------- Terminal window chrome ---------- */
         .term {
@@ -103,36 +70,9 @@
         .term-bar .term-dot:nth-child(2) { background: #ffd244; }
         .term-bar .term-dot:nth-child(3) { background: #9ecc3b; }
 
-        /* ---------- Glitch headline ---------- */
-        .glitch-wrap { position: relative; display: inline-block; }
-        .glitch-wrap .g-layer {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            opacity: 0; mix-blend-mode: multiply;
-        }
-        .glitch-active .g-layer.g1 { animation: glitch1 .34s steps(2,end) 1; color: #ffd244; opacity: .65; }
-        .glitch-active .g-layer.g2 { animation: glitch2 .34s steps(2,end) 1; color: #02b7ea; opacity: .65; }
-        @keyframes glitch1 { 0% { clip-path: inset(0 0 88% 0); transform: translate(-4px,-2px);} 50% {clip-path: inset(40% 0 20% 0); transform: translate(4px,1px);} 100% {clip-path: inset(80% 0 2% 0); transform: translate(-2px,2px);} }
-        @keyframes glitch2 { 0% { clip-path: inset(60% 0 5% 0); transform: translate(4px,2px);} 50% {clip-path: inset(10% 0 60% 0); transform: translate(-3px,-1px);} 100% {clip-path: inset(30% 0 40% 0); transform: translate(3px,-2px);} }
-
-        /* ---------- Blinking cursor block ---------- */
-        .blk-cursor { display: inline-block; width: .55em; height: 1em; background: #02b7ea; vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
-
         /* ---------- Reveal ---------- */
         .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
         .reveal.active { opacity: 1; transform: translateY(0); }
-
-        /* ---------- Target reticle avatar frame ---------- */
-        .reticle { position: relative; }
-        .reticle::before, .reticle::after,
-        .reticle .rb1, .reticle .rb2 {
-            content: ''; position: absolute; width: 22px; height: 22px;
-            border: 2px solid #02b7ea;
-        }
-        .reticle::before { top: -8px; left: -8px; border-right: none; border-bottom: none; }
-        .reticle::after { bottom: -8px; right: -8px; border-left: none; border-top: none; }
-        .reticle .rb1 { top: -8px; right: -8px; border-left: none; border-bottom: none; }
-        .reticle .rb2 { bottom: -8px; left: -8px; border-right: none; border-top: none; }
 
         /* ---------- Skill chip ---------- */
         .chip {
@@ -144,52 +84,50 @@
         }
         .chip:hover { border-color: #02b7ea; background: rgba(2,183,234,0.08); transform: translateY(-2px); }
 
-        /* ---------- Project card tilt ---------- */
-        .tilt-card { transform-style: preserve-3d; will-change: transform; }
-
-        /* ---------- Horizontal scroll (unchanged mechanics) ---------- */
-        .horizontal-scroll-wrapper { width: 100%; height: 100vh; overflow: hidden; position: relative; display: flex; align-items: center; }
-        .horizontal-scroll-container { display: flex; width: max-content; padding: 0 5vw; }
-        .project-card { width: 460px; flex-shrink: 0; margin-right: 2rem; }
-        @media (max-width: 768px) {
-            .horizontal-scroll-wrapper { height: auto; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding-bottom: 1.5rem; -webkit-overflow-scrolling: touch; }
-            .horizontal-scroll-container { padding: 0 1rem; }
-            .project-card { width: 86vw; margin-right: 1rem; scroll-snap-align: center; }
+        .project-flow {
+            position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: .45rem; margin: 1.25rem 0; padding: 1rem .75rem;
+            border: 1px solid rgba(34,34,34,0.1); border-radius: 10px;
+            background: rgba(2,183,234,0.025);
         }
-
-        ::-webkit-scrollbar { width: 0; height: 0; background: transparent; }
-
+        .project-flow::before {
+            content: ''; position: absolute; top: 1.52rem; left: 12%; right: 12%;
+            height: 1px; background: rgba(2,183,234,0.25);
+        }
+        .flow-step { position: relative; z-index: 1; text-align: center; }
+        .flow-node {
+            width: 16px; height: 16px; margin: 0 auto .55rem;
+            border: 1px solid #02b7ea; border-radius: 50%; background: #fff;
+            box-shadow: 0 0 0 4px #f8f8f8;
+        }
+        .flow-step:nth-child(even) .flow-node { border-color: #9ecc3b; }
+        .flow-step:first-child .flow-node { animation: flowSignal 3.2s ease-in-out infinite; }
+        .flow-step:nth-child(2) .flow-node { animation: flowSignal 3.2s ease-in-out .8s infinite; }
+        .flow-step:nth-child(3) .flow-node { animation: flowSignal 3.2s ease-in-out 1.6s infinite; }
+        .flow-step:nth-child(4) .flow-node { animation: flowSignal 3.2s ease-in-out 2.4s infinite; }
+        .flow-label { display: block; font: 600 .58rem/1.35 'JetBrains Mono', monospace; color: #4f4f4f; }
+        .flow-detail { display: block; margin-top: .2rem; font: .55rem/1.35 'Inter', sans-serif; color: #777; }
+        @keyframes flowSignal {
+            0%, 20%, 100% { background: #fff; box-shadow: 0 0 0 4px #f8f8f8; }
+            8% { background: #02b7ea; box-shadow: 0 0 0 4px #f8f8f8, 0 0 12px rgba(2,183,234,.45); }
+        }
         .status-dot { width: 7px; height: 7px; border-radius: 9999px; background: #9ecc3b; box-shadow: 0 0 8px rgba(158,204,59,0.55); animation: pulse 2s ease-in-out infinite; }
         @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
 
+        .trace-entry { transition: opacity .45s ease, transform .45s ease; }
+        .trace-node { transition: box-shadow .35s ease, background-color .35s ease; }
+        .trace-entry.trace-current .trace-node { box-shadow: 0 0 0 5px rgba(2,183,234,.12), 0 0 16px rgba(2,183,234,.55); }
+        .trace-entry.trace-current .term { border-color: rgba(2,183,234,.42); }
+
         @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            body { cursor: auto; }
             .reveal { transition: none !important; }
             .status-dot { animation: none; }
-            .blk-cursor { animation: none; }
-            .scan-ring { animation: none !important; }
-            .float-icon-inner { animation: none !important; }
+            #termLauncher { animation: none; }
+            .project-flow .flow-node { animation: none !important; }
+            .trace-entry, .trace-node { transition: none !important; }
         }
-
-        /* ---------- Hero photo: circular, scan ring, 3D tilt ---------- */
-        #heroPhotoTilt { transition: transform .15s ease-out; transform-style: preserve-3d; }
-        .scan-ring {
-            position: absolute; inset: -14px; border-radius: 9999px;
-            border: 1.5px dashed rgba(2,183,234,0.45);
-            animation: spin 14s linear infinite;
-        }
-        .scan-ring-2 { inset: -26px; border-color: rgba(158,204,59,0.38); animation-duration: 22s; animation-direction: reverse; }
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* ---------- Floating parallax icons ---------- */
-        .float-icon { position: absolute; z-index: 5; }
-        .float-icon-inner {
-            width: 46px; height: 46px; border-radius: 14px;
-            background: rgba(255,255,255,0.78); border: 1px solid rgba(34,34,34,0.12);
-            display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
-            animation: bob 6s ease-in-out infinite;
-            backdrop-filter: blur(6px);
-        }
-        @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
 
         /* ---------- Terminal launcher + modal ---------- */
         #termLauncher {
@@ -252,33 +190,242 @@
         }
         .verify-badge:hover { border-color: #02b7ea; }
     </style>
+    <style>
+        :root {
+            color-scheme: dark;
+            --page: #0b0f14;
+            --surface: #111820;
+            --surface-raised: #151f29;
+            --stroke: #293541;
+            --text: #edf3f7;
+            --muted: #9aaab6;
+            --cyan: #63d8e6;
+            --lime: #b7e58a;
+        }
+        html { scroll-padding-top: 6rem; }
+        html { scrollbar-color: #354753 var(--page); }
+        ::-webkit-scrollbar { width: 9px; height: 9px; }
+        ::-webkit-scrollbar-track { background: var(--page); }
+        ::-webkit-scrollbar-thumb { background: #354753; border: 2px solid var(--page); border-radius: 999px; }
+        body {
+            background: var(--page);
+            color: var(--text);
+            cursor: auto;
+            background-image: radial-gradient(ellipse at 82% 4%, rgba(32, 113, 127, .14), transparent 38%);
+        }
+        .hero-section { min-height: 760px; padding-top: 9rem; }
+        .hero-title { font-size: clamp(3.2rem, 7vw, 6.7rem); max-width: 13ch; }
+        .hero-copy { animation: heroArrive .8s cubic-bezier(.2,.7,.2,1) both; }
+        .hero-visual { animation: heroArrive .8s .12s cubic-bezier(.2,.7,.2,1) both; }
+        @keyframes heroArrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        .portrait-frame {
+            aspect-ratio: 4 / 4.7;
+            border: 1px solid rgba(99,216,230,.25);
+            background: linear-gradient(145deg, #1d3139, #121a22 70%);
+            box-shadow: 0 30px 90px rgba(0,0,0,.32);
+        }
+        .hero-portrait { object-position: center 32%; filter: saturate(.78); }
+        .portrait-caption { background: linear-gradient(180deg, transparent, rgba(6,12,17,.92)); }
+        .hero-note {
+            position: absolute; left: -3rem; bottom: 5.5rem;
+            width: min(290px, 85%); z-index: 2;
+            box-shadow: 0 18px 50px rgba(0,0,0,.35);
+        }
+        .hero-note-icon {
+            display: grid; place-items: center; width: 34px; height: 34px;
+            border: 1px solid rgba(99,216,230,.25); border-radius: 10px;
+            color: var(--cyan); background: rgba(99,216,230,.08);
+        }
+        .hero-side-label {
+            position: absolute; top: 50%; right: -2.2rem;
+            writing-mode: vertical-rl; letter-spacing: .13em;
+        }
+        .proof-strip { border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); background: rgba(255,255,255,.015); }
+        .proof-grid { padding: 1.7rem 0; }
+        .proof-item { padding: .5rem 1.25rem; border-right: 1px solid var(--stroke); }
+        .proof-item:last-child { border-right: 0; }
+        .proof-value { font: 600 1.65rem/1.2 'Inter', sans-serif; letter-spacing: -.05em; color: var(--text); }
+        .proof-value > span:last-child { color: var(--cyan); }
+        .proof-label { margin-top: .35rem; font-size: .73rem; color: var(--muted); }
+        .project-meta {
+            padding: 1.15rem 1.6rem 0;
+            color: var(--cyan);
+            font: 600 .62rem/1.4 'JetBrains Mono', monospace;
+            letter-spacing: .12em;
+        }
+        .project-meta span { color: var(--lime); padding: 0 .25rem; }
+        section[id] { scroll-margin-top: 6rem; }
+        #about .term, #certLog { border-radius: 1.25rem; }
+        #experience .term, #skills .term { border-radius: 1rem; }
+        #experience .term:hover, #skills .term:hover { border-color: rgba(99,216,230,.3); }
+        #projects .project-card:first-child { background: linear-gradient(145deg, rgba(22,39,47,.98), rgba(17,24,32,.98)); }
+        #projects .project-card a { border-radius: 999px; text-decoration: none; }
+        #projects .project-card a:hover { color: var(--page); }
+        #projects .project-card h3, #experience .term h3, #skills .term h3 {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -.025em;
+        }
+        #projects h2, #about h2, #experience h2, #skills h2, #creds h2 {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -.055em;
+        }
+        footer .term { border-radius: 1rem; }
+        ::selection { background: var(--cyan); color: var(--page); }
+        #termLauncher, #termLauncherLabel, #termModalBackdrop, #termModal { display: none !important; }
+        .term {
+            background: rgba(17, 24, 32, .92);
+            border: 1px solid var(--stroke);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        .term-bar {
+            border-bottom-color: var(--stroke);
+            background: rgba(255,255,255,.018);
+        }
+        .term-bar .term-dot:nth-child(1) { background: var(--cyan); }
+        .term-bar .term-dot:nth-child(2) { background: var(--lime); }
+        .term-bar .term-dot:nth-child(3) { background: #5b7785; }
+        nav { top: 1rem !important; }
+        nav .term { border-radius: 999px; background: rgba(13, 19, 25, .88); }
+        nav .term > div:first-child { font-size: .85rem; }
+        nav .term a { text-decoration: none; }
+        .mobile-links { display: none; }
+        .status-dot { background: var(--lime); box-shadow: 0 0 12px rgba(183,229,138,.35); }
+        .verify-badge {
+            color: var(--text);
+            border-color: rgba(99,216,230,.24);
+            background: rgba(99,216,230,.07);
+            letter-spacing: .04em;
+        }
+        .verify-badge .vb-ring { border-color: var(--lime); color: var(--lime); }
+        .chip {
+            color: #b9c9d2;
+            background: rgba(255,255,255,.025);
+            border-color: #30404c;
+            border-radius: 999px;
+            font-size: .68rem;
+        }
+        .chip:hover { color: var(--cyan); background: rgba(99,216,230,.08); }
+        .project-flow {
+            background: rgba(99,216,230,.035);
+            border-color: var(--stroke);
+        }
+        .flow-node { background: var(--surface); box-shadow: 0 0 0 4px var(--surface); }
+        .flow-label { color: #b8cbd3; }
+        .flow-detail { color: var(--muted); }
+        @keyframes flowSignal {
+            0%, 20%, 100% { background: var(--surface); box-shadow: 0 0 0 4px var(--surface); }
+            8% { background: var(--cyan); box-shadow: 0 0 0 4px var(--surface), 0 0 12px rgba(99,216,230,.45); }
+        }
+        .trace-entry.trace-current .term { border-color: rgba(99,216,230,.48); }
+        .trace-entry.trace-current .trace-node { box-shadow: 0 0 0 5px rgba(99,216,230,.12), 0 0 16px rgba(99,216,230,.4); }
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .project-showcase { height: auto; overflow: visible; display: block; }
+        .project-grid {
+            display: grid;
+            width: min(100% - 3rem, 80rem);
+            padding: 0;
+            margin: 0 auto;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        .project-card {
+            width: auto;
+            min-width: 0;
+            margin: 0;
+            border-radius: 1rem;
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99,216,230,.4);
+            box-shadow: 0 18px 50px rgba(0,0,0,.2);
+        }
+        .project-card:first-child { grid-column: span 2; }
+        .project-card:first-child .project-flow { padding: 1.15rem; }
+        .project-card .term-bar { min-height: 42px; }
+        #certLog .log-line { border-bottom: 1px solid rgba(255,255,255,.045); padding: .3rem 0; }
+        footer { background: linear-gradient(180deg, transparent, rgba(17,24,32,.65)); }
+        a, button { -webkit-tap-highlight-color: transparent; }
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--cyan);
+            outline-offset: 4px;
+        }
+        @media (max-width: 767px) {
+            nav { top: .65rem !important; }
+            nav .term { padding: .65rem .8rem; }
+            nav .term > div:first-child { font-size: .72rem; }
+            .mobile-links {
+                display: flex;
+                justify-content: space-around;
+                gap: .4rem;
+                margin-top: .45rem;
+                padding: .6rem .35rem;
+                border: 1px solid var(--stroke);
+                border-radius: 999px;
+                background: rgba(13,19,25,.94);
+                backdrop-filter: blur(14px);
+                font-size: .68rem;
+            }
+            .mobile-links a { color: var(--muted); text-decoration: none; }
+            .mobile-links a:hover { color: var(--cyan); }
+            .hero-section { min-height: auto; padding-top: 8rem; padding-bottom: 4rem; }
+            .hero-grid { gap: 2.5rem; }
+            .hero-title { font-size: clamp(3rem, 13vw, 4.6rem); }
+            .hero-visual { width: min(100%, 430px); margin: 0 auto; }
+            .hero-note { left: -.35rem; bottom: 1.5rem; }
+            .hero-side-label { right: -.6rem; }
+            .proof-grid { padding: 1rem 0; }
+            .proof-item { padding: .8rem .55rem; }
+            .proof-item:nth-child(2) { border-right: 0; }
+            .proof-item:nth-child(-n+2) { border-bottom: 1px solid var(--stroke); }
+            .proof-value { font-size: 1.35rem; }
+            .proof-label { font-size: .65rem; }
+            .project-grid {
+                width: auto;
+                margin: 0 1rem;
+                grid-template-columns: 1fr;
+                gap: .9rem;
+            }
+            .project-card:first-child { grid-column: auto; }
+            .project-card .p-7 { padding: 1.2rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+            .hero-copy, .hero-visual { animation: none; opacity: 1; transform: none; }
+        }
+    </style>
 </head>
 
 <body class="antialiased">
 
-    <canvas id="net-canvas"></canvas>
-    <div class="vignette"></div>
-    <div class="scanlines"></div>
-    <div class="grain"></div>
-    <div class="cur-dot" id="curDot"></div>
-    <div class="cur-ring" id="curRing"></div>
-
     <!-- Nav -->
-    <nav class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-4xl">
-        <div class="term rounded-lg px-5 py-3 flex justify-between items-center">
-            <div class="font-mono font-bold tracking-tight text-sm text-ink">root<span class="text-signal">@</span>sakir<span class="text-dim">:~$</span></div>
-            <div class="hidden md:flex space-x-7 text-xs font-mono text-dim">
-                <a href="#about" class="hover:text-signal transition-colors" data-cursor>whoami</a>
-                <a href="#experience" class="hover:text-signal transition-colors" data-cursor>trace</a>
-                <a href="#skills" class="hover:text-signal transition-colors" data-cursor>arsenal</a>
-                <a href="#projects" class="hover:text-signal transition-colors" data-cursor>projects</a>
-                <a href="#creds" class="hover:text-signal transition-colors" data-cursor>creds.log</a>
+    <nav class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-6xl">
+        <div class="term rounded-full px-5 py-3 flex justify-between items-center">
+            <a href="#" class="font-mono font-bold tracking-tight text-sm text-ink no-underline">SAKIR<span class="text-signal">.</span></a>
+            <div class="hidden md:flex space-x-7 text-xs font-sans text-dim">
+                <a href="#about" class="hover:text-signal transition-colors" data-cursor>About</a>
+                <a href="#experience" class="hover:text-signal transition-colors" data-cursor>Experience</a>
+                <a href="#skills" class="hover:text-signal transition-colors" data-cursor>Expertise</a>
+                <a href="#projects" class="hover:text-signal transition-colors" data-cursor>Projects</a>
+                <a href="#creds" class="hover:text-signal transition-colors" data-cursor>Credentials</a>
             </div>
             <div class="flex items-center gap-4">
-                <span class="hidden sm:flex items-center gap-2 text-[11px] font-mono text-dim"><span class="status-dot"></span>SECURE</span>
+                <span class="hidden sm:flex items-center gap-2 text-[11px] font-mono text-dim"><span class="status-dot"></span>AVAILABLE</span>
                 <a href="#contact" data-cursor
-                    class="px-4 py-1.5 bg-signal text-ink rounded text-xs font-mono font-bold hover:bg-signal2 transition-colors">&gt; connect_</a>
+                    class="px-4 py-2 bg-signal text-ink rounded-full text-xs font-sans font-bold hover:bg-signal2 transition-colors no-underline">Let’s talk <i class="fas fa-arrow-up-right-from-square ml-1"></i></a>
             </div>
+        </div>
+        <div class="mobile-links md:hidden">
+            <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Expertise</a><a href="#projects">Work</a>
         </div>
     </nav>
 
@@ -312,105 +459,63 @@
     </div>
 
     <!-- Hero -->
-    <section class="min-h-screen flex flex-col justify-center items-center pt-32 pb-16 px-6 relative overflow-hidden">
-
-        <!-- Parallax floating icons -->
-        <div class="float-icon hidden md:block" data-depth="0.5" style="top: 22%; left: 12%;">
-            <div class="float-icon-inner text-signal" style="animation-delay:0s;"><i class="fab fa-python"></i></div>
-        </div>
-        <div class="float-icon hidden md:block" data-depth="0.3" style="top: 62%; left: 9%;">
-            <div class="float-icon-inner text-warn" style="animation-delay:1.2s;"><i class="fab fa-linux"></i></div>
-        </div>
-        <div class="float-icon hidden md:block" data-depth="0.6" style="top: 26%; right: 12%;">
-            <div class="float-icon-inner text-signal2" style="animation-delay:.6s;"><i class="fas fa-shield-halved"></i></div>
-        </div>
-        <div class="float-icon hidden md:block" data-depth="0.35" style="top: 64%; right: 10%;">
-            <div class="float-icon-inner text-signal" style="animation-delay:1.8s;"><i class="fas fa-network-wired"></i></div>
-        </div>
-        <div class="float-icon hidden md:block" data-depth="0.45" style="top: 82%; left: 30%;">
-            <div class="float-icon-inner text-threat" style="animation-delay:2.4s;"><i class="fas fa-bug"></i></div>
-        </div>
-
-        <div class="max-w-5xl w-full mx-auto text-center relative z-10" id="heroReveal">
-            <div class="mb-6 flex justify-center" style="perspective: 700px;">
-                <div class="relative" id="heroPhotoTilt">
-                    <div class="scan-ring"></div>
-                    <div class="scan-ring scan-ring-2"></div>
-                    <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden bg-panel2 border-2 border-signal/40 relative z-10 shadow-[0_0_30px_rgba(2,183,234,0.15)]">
-                        <img src="image.jpeg" alt="Muhammed Sakir K" class="w-full h-full object-cover"
-                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="absolute inset-0 hidden items-center justify-center text-4xl text-dim bg-panel2"><i class="fas fa-user"></i></div>
+    <section class="hero-section min-h-screen flex items-center px-6 pt-32 pb-20 relative overflow-hidden">
+        <div class="hero-grid max-w-6xl w-full mx-auto grid md:grid-cols-[1.15fr_.85fr] items-center gap-12 lg:gap-20" id="heroReveal">
+            <div class="hero-copy">
+                <div class="hero-eyebrow font-mono text-signal text-xs tracking-[.18em] uppercase mb-7"><span class="status-dot inline-block mr-2 align-middle"></span>Cybersecurity · AI security · Detection engineering</div>
+                <h1 class="hero-title font-sans font-semibold tracking-[-.065em] leading-[.99] mb-7">
+                    Security that<br><span class="text-signal">thinks ahead.</span>
+                </h1>
+                <p class="text-base md:text-lg text-dim max-w-xl mb-8 leading-relaxed">
+                    I’m <strong class="text-ink">Muhammed Sakir K</strong>, a cybersecurity professional working across offensive security, SOC operations, cloud, and AI security. I build, test, and explain systems that make security practical.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 mb-8">
+                    <a href="#projects" class="hero-primary px-6 py-3 bg-signal text-ink rounded-full font-sans font-semibold text-sm hover:bg-signal2 transition-colors no-underline">Explore my work <i class="fas fa-arrow-down ml-2"></i></a>
+                    <a href="mailto:muhammedsakir.26.career@gmail.com" class="hero-secondary px-5 py-3 rounded-full font-sans text-sm text-ink border border-line hover:border-signal transition-colors no-underline">Get in touch</a>
+                </div>
+                <a href="https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/" target="_blank" rel="noreferrer" class="verify-badge no-underline">
+                    <span class="vb-ring"><i class="fas fa-check"></i></span>
+                    CEH v13 certified <span class="text-dim">· EC-Council</span>
+                    <i class="fas fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
+                </a>
+                <div class="hero-socials flex gap-5 mt-8 text-sm text-dim">
+                    <a href="https://github.com/Muhammed-Sakir-k" target="_blank" rel="noreferrer" class="hover:text-signal no-underline"><i class="fab fa-github mr-1"></i> GitHub</a>
+                    <a href="https://linkedin.com/in/muhammed-sakir-k" target="_blank" rel="noreferrer" class="hover:text-signal no-underline"><i class="fab fa-linkedin mr-1"></i> LinkedIn</a>
+                    <a href="#creds" class="hover:text-signal no-underline">Credentials <i class="fas fa-arrow-right text-[10px] ml-1"></i></a>
+                </div>
+            </div>
+            <div class="hero-visual relative">
+                <div class="portrait-frame relative overflow-hidden rounded-[2rem]">
+                    <img src="image.jpeg" alt="Muhammed Sakir K" class="hero-portrait w-full h-full object-cover">
+                    <div class="portrait-caption absolute bottom-0 left-0 right-0 p-6">
+                        <div class="font-mono text-xs text-signal mb-2">SECURITY / ENGINEERING</div>
+                        <div class="text-2xl font-sans font-semibold text-white tracking-tight">Build with intent.</div>
                     </div>
                 </div>
-            </div>
-
-            <div class="flex justify-center mb-6">
-                <a href="https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/" target="_blank" data-cursor class="verify-badge">
-                    <span class="vb-ring"><i class="fas fa-check"></i></span>
-                    CEH v13 CERTIFIED — EC-COUNCIL · VERIFY CREDENTIAL <i class="fas fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
-                </a>
-            </div>
-
-            <h1 class="glitch-wrap text-4xl sm:text-6xl md:text-7xl font-mono font-extrabold tracking-tighter leading-[1.05] mb-6" id="glitchTitle">
-                <span class="g-layer g1" aria-hidden="true">Securing Digital<br>Infrastructures.</span>
-                <span class="g-layer g2" aria-hidden="true">Securing Digital<br>Infrastructures.</span>
-                Securing Digital<br>
-                <span class="text-signal">Infrastructures.</span>
-            </h1>
-
-            <p class="text-base md:text-lg text-dim max-w-2xl mx-auto mb-10 leading-relaxed font-sans">
-                I'm <strong class="text-ink">Muhammed Sakir K</strong> — a CEH v13-certified cybersecurity professional working across
-                offensive security, SOC operations, cloud security, and AI/LLM security engineering. Ranked top 1% on TryHackMe.
-            </p>
-
-            <div class="flex flex-wrap justify-center gap-3">
-                <a href="#projects" data-cursor
-                    class="px-6 py-3 bg-signal text-ink rounded font-mono font-bold text-sm hover:bg-signal2 transition-colors">./view_projects</a>
-                <a href="https://linkedin.com/in/muhammed-sakir-k" target="_blank" data-cursor
-                    class="px-6 py-3 term rounded font-mono text-sm hover:border-signal border border-transparent transition-colors flex items-center gap-2">
-                    <i class="fab fa-linkedin text-signal2"></i> linkedin
-                </a>
-                <a href="https://github.com/Muhammed-Sakir-k" target="_blank" data-cursor
-                    class="px-6 py-3 term rounded font-mono text-sm hover:border-signal border border-transparent transition-colors flex items-center gap-2">
-                    <i class="fab fa-github"></i> github
-                </a>
-                <button id="termLauncherInline" data-cursor
-                    class="px-6 py-3 term rounded font-mono text-sm hover:border-signal border border-transparent transition-colors flex items-center gap-2">
-                    <i class="fas fa-terminal text-signal"></i> open_terminal
-                </button>
-            </div>
-
-            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto border-t border-line pt-8">
-                <div>
-                    <div class="text-3xl font-mono font-bold text-ink mb-1"><span class="counter" data-target="800">0</span>+</div>
-                    <div class="text-[11px] font-mono text-dim">events_analyzed</div>
+                <div class="hero-note term rounded-xl p-4">
+                    <div class="font-mono text-[10px] tracking-widest text-dim mb-2">CURRENT FOCUS</div>
+                    <div class="flex items-center gap-3"><span class="hero-note-icon"><i class="fas fa-wave-square"></i></span><span class="font-sans text-sm text-ink">AI-assisted threat detection</span></div>
                 </div>
-                <div>
-                    <div class="text-3xl font-mono font-bold text-ink mb-1">Top <span class="counter" data-target="1">0</span>%</div>
-                    <div class="text-[11px] font-mono text-dim">tryhackme_rank</div>
-                </div>
-                <div>
-                    <div class="text-3xl font-mono font-bold text-ink mb-1"><span class="counter" data-target="50">0</span>+</div>
-                    <div class="text-[11px] font-mono text-dim">phishing_sims</div>
-                </div>
-                <div>
-                    <div class="text-3xl font-mono font-bold text-ink mb-1"><span class="counter" data-target="9">0</span>+</div>
-                    <div class="text-[11px] font-mono text-dim">certifications</div>
-                </div>
+                <div class="hero-side-label font-mono text-[10px] text-dim">BENGALURU, INDIA <span class="text-signal">/</span> OPEN TO OPPORTUNITY</div>
             </div>
+        </div>
+    </section>
+
+    <section class="proof-strip px-6">
+        <div class="proof-grid max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4">
+            <div class="proof-item"><div class="proof-value">800<span>+</span></div><div class="proof-label">security events analyzed</div></div>
+            <div class="proof-item"><div class="proof-value">Top 1<span>%</span></div><div class="proof-label">TryHackMe ranking</div></div>
+            <div class="proof-item"><div class="proof-value">50<span>+</span></div><div class="proof-label">phishing scenarios tested</div></div>
+            <div class="proof-item"><div class="proof-value">9<span>+</span></div><div class="proof-label">security certifications</div></div>
         </div>
     </section>
 
     <!-- About -->
     <section id="about" class="py-20 px-6 max-w-4xl mx-auto">
         <div class="term rounded-xl overflow-hidden reveal">
-            <div class="term-bar">
-                <span class="term-dot bg-[#ff5f57]"></span><span class="term-dot bg-[#febc2e]"></span><span class="term-dot bg-[#28c840]"></span>
-                <span class="ml-2 text-[11px] font-mono text-dim">about.md</span>
-            </div>
             <div class="p-8 sm:p-12">
-                <div class="font-mono text-signal text-xs mb-4">$ cat about.md</div>
-                <h2 class="text-2xl md:text-4xl font-mono font-bold tracking-tight mb-8 text-ink" data-scramble>Bridging the gap between offense and defense.</h2>
+                <div class="font-mono text-signal text-xs mb-4 uppercase tracking-[.15em]">About me</div>
+                <h2 class="text-2xl md:text-4xl font-mono font-bold tracking-tight mb-8 text-ink">Bridging the gap between offense and defense.</h2>
                 <div class="space-y-5 text-dim leading-relaxed font-sans">
                     <p>CEH v13 certified cybersecurity professional and MCA graduate with hands-on experience across offensive security, SOC operations, cloud security, and AI/LLM security engineering. I leverage AI to develop next-generation security automation tools.</p>
                     <p>Operating at the intersection of <strong class="text-ink">offensive security (VAPT)</strong> and <strong class="text-ink">defensive operations (SOC)</strong>. Whether hunting zero-days, orchestrating incident responses, or architecting log analysis pipelines — I don't just secure systems, I compromise them to understand their breaking points, then rebuild them to be bulletproof. Immediate joiner, based in Bengaluru.</p>
@@ -424,9 +529,9 @@
         <div class="flex flex-col md:flex-row gap-14 md:gap-20 relative">
             <div class="md:w-1/3">
                 <div class="sticky top-32 reveal">
-                    <div class="font-mono text-signal text-xs mb-3">$ traceroute career</div>
-                    <h2 class="text-4xl md:text-5xl font-mono font-bold tracking-tight text-ink mb-5" data-scramble>My Journey So Far.</h2>
-                    <p class="text-dim leading-relaxed">A trace of learning, certifications, and career hops along the way.</p>
+                    <div class="font-mono text-signal text-xs mb-3 uppercase tracking-[.15em]">Experience</div>
+                    <h2 class="text-4xl md:text-5xl font-mono font-bold tracking-tight text-ink mb-5">Experience built by doing.</h2>
+                    <p class="text-dim leading-relaxed">A few milestones from my education, research, and hands-on work.</p>
                 </div>
             </div>
 
@@ -434,8 +539,8 @@
                 <div class="absolute left-0 top-3 bottom-0 w-px ml-[9px]" style="background-image: linear-gradient(to bottom, rgba(2,183,234,0.35) 0, rgba(2,183,234,0.35) 6px, transparent 6px, transparent 12px); background-size: 1px 12px;"></div>
 
                 <div class="space-y-10">
-                    <div class="relative pl-12 reveal">
-                        <div class="absolute left-0 top-2 w-5 h-5 rounded-full bg-signal shadow-[0_0_10px_#02b7ea]"></div>
+                    <div class="relative pl-12 reveal trace-entry">
+                        <div class="trace-node absolute left-0 top-2 w-5 h-5 rounded-full bg-signal shadow-[0_0_10px_#02b7ea]"></div>
                         <div class="term rounded-xl p-7 hover:-translate-y-1 transition-transform duration-300">
                             <div class="text-xs font-mono text-signal mb-2 flex items-center gap-2"><i class="fas fa-certificate"></i> SEP 2026 · [CERTIFIED]</div>
                             <h3 class="text-xl font-mono font-bold text-ink mb-1">CEH v13 — Certified Ethical Hacker</h3>
@@ -444,8 +549,8 @@
                         </div>
                     </div>
 
-                    <div class="relative pl-12 reveal">
-                        <div class="absolute left-0 top-2 w-5 h-5 rounded-full bg-warn shadow-[0_0_10px_#ffd244]"></div>
+                    <div class="relative pl-12 reveal trace-entry">
+                        <div class="trace-node absolute left-0 top-2 w-5 h-5 rounded-full bg-warn shadow-[0_0_10px_#ffd244]"></div>
                         <div class="term rounded-xl p-7 hover:-translate-y-1 transition-transform duration-300">
                             <div class="text-xs font-mono text-dim mb-2 flex items-center gap-2"><i class="fas fa-trophy text-warn"></i> JUL 2026 · [AWARD]</div>
                             <h3 class="text-xl font-mono font-bold text-ink mb-1">Tech Visionary Award</h3>
@@ -454,8 +559,8 @@
                         </div>
                     </div>
 
-                    <div class="relative pl-12 reveal">
-                        <div class="absolute left-0 top-2 w-5 h-5 rounded-full bg-dim/60 border border-line"></div>
+                    <div class="relative pl-12 reveal trace-entry">
+                        <div class="trace-node absolute left-0 top-2 w-5 h-5 rounded-full bg-dim/60 border border-line"></div>
                         <div class="term rounded-xl p-7 hover:-translate-y-1 transition-transform duration-300">
                             <div class="text-xs font-mono text-dim mb-2">APR 2026 — JUL 2026 · [COMPLETED]</div>
                             <h3 class="text-xl font-mono font-bold text-ink mb-1">Cybersecurity Intern</h3>
@@ -464,8 +569,8 @@
                         </div>
                     </div>
 
-                    <div class="relative pl-12 reveal">
-                        <div class="absolute left-0 top-2 w-5 h-5 rounded-full bg-dim/60 border border-line"></div>
+                    <div class="relative pl-12 reveal trace-entry">
+                        <div class="trace-node absolute left-0 top-2 w-5 h-5 rounded-full bg-dim/60 border border-line"></div>
                         <div class="term rounded-xl p-7 hover:-translate-y-1 transition-transform duration-300">
                             <div class="text-xs font-mono text-dim mb-2">2024 — 2026 · [COMPLETED]</div>
                             <h3 class="text-xl font-mono font-bold text-ink mb-1">Master of Computer Applications</h3>
@@ -474,8 +579,8 @@
                         </div>
                     </div>
 
-                    <div class="relative pl-12 reveal">
-                        <div class="absolute left-0 top-2 w-5 h-5 rounded-full bg-dim/60 border border-line"></div>
+                    <div class="relative pl-12 reveal trace-entry">
+                        <div class="trace-node absolute left-0 top-2 w-5 h-5 rounded-full bg-dim/60 border border-line"></div>
                         <div class="term rounded-xl p-7 hover:-translate-y-1 transition-transform duration-300">
                             <div class="text-xs font-mono text-dim mb-2">2021 — 2024 · [COMPLETED]</div>
                             <h3 class="text-xl font-mono font-bold text-ink mb-1">Bachelor of Computer Applications</h3>
@@ -491,16 +596,16 @@
     <!-- Arsenal -->
     <section id="skills" class="py-24 px-6 max-w-7xl mx-auto">
         <div class="mb-14 reveal max-w-2xl">
-            <div class="font-mono text-signal text-xs mb-3">$ cat arsenal.json</div>
-            <h2 class="text-3xl md:text-5xl font-mono font-bold tracking-tight mb-4 text-ink" data-scramble>Cybersecurity & Development Arsenal</h2>
-            <p class="text-dim leading-relaxed">Building secure, scalable, intelligent solutions using modern security, AI, and development tooling.</p>
+            <div class="font-mono text-signal text-xs mb-3 uppercase tracking-[.15em]">What I work with</div>
+            <h2 class="text-3xl md:text-5xl font-mono font-bold tracking-tight mb-4 text-ink">Tools for the work.</h2>
+            <p class="text-dim leading-relaxed">A practical mix of security research, detection engineering, cloud, AI, and software development.</p>
         </div>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             <div class="term rounded-2xl p-7 reveal">
                 <div class="flex items-center gap-3 mb-5">
                     <div class="w-10 h-10 rounded-lg bg-threat/10 text-threat flex items-center justify-center"><i class="fas fa-crosshairs"></i></div>
-                    <h3 class="font-mono font-bold text-ink">offensive/</h3>
+                    <h3 class="font-mono font-bold text-ink">Offensive security</h3>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <span class="chip">VAPT</span><span class="chip">Web App Testing</span><span class="chip">API Security</span>
@@ -512,7 +617,7 @@
             <div class="term rounded-2xl p-7 reveal">
                 <div class="flex items-center gap-3 mb-5">
                     <div class="w-10 h-10 rounded-lg bg-signal2/10 text-signal2 flex items-center justify-center"><i class="fas fa-shield-halved"></i></div>
-                    <h3 class="font-mono font-bold text-ink">defensive/</h3>
+                    <h3 class="font-mono font-bold text-ink">Defensive operations</h3>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <span class="chip">SIEM (Wazuh)</span><span class="chip">Log Analysis</span><span class="chip">Threat Detection</span>
@@ -524,7 +629,7 @@
             <div class="term rounded-2xl p-7 reveal">
                 <div class="flex items-center gap-3 mb-5">
                     <div class="w-10 h-10 rounded-lg bg-signal/10 text-signal flex items-center justify-center"><i class="fas fa-brain"></i></div>
-                    <h3 class="font-mono font-bold text-ink">ai_security/</h3>
+                    <h3 class="font-mono font-bold text-ink">AI & LLM security</h3>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <span class="chip">Prompt Injection</span><span class="chip">Model Evasion</span><span class="chip">OWASP LLM Top 10</span>
@@ -535,7 +640,7 @@
             <div class="term rounded-2xl p-7 reveal">
                 <div class="flex items-center gap-3 mb-5">
                     <div class="w-10 h-10 rounded-lg bg-warn/10 text-warn flex items-center justify-center"><i class="fas fa-toolbox"></i></div>
-                    <h3 class="font-mono font-bold text-ink">tools/</h3>
+                    <h3 class="font-mono font-bold text-ink">Platforms & tools</h3>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <span class="chip">Burp Suite</span><span class="chip">Nmap</span><span class="chip">Nuclei</span><span class="chip">FFUF</span>
@@ -547,7 +652,7 @@
             <div class="term rounded-2xl p-7 reveal">
                 <div class="flex items-center gap-3 mb-5">
                     <div class="w-10 h-10 rounded-lg bg-signal/10 text-signal flex items-center justify-center"><i class="fas fa-code"></i></div>
-                    <h3 class="font-mono font-bold text-ink">code/</h3>
+                    <h3 class="font-mono font-bold text-ink">Engineering</h3>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <span class="chip">Python</span><span class="chip">Security Automation</span><span class="chip">FastAPI</span>
@@ -558,7 +663,7 @@
             <div class="term rounded-2xl p-7 reveal">
                 <div class="flex items-center gap-3 mb-5">
                     <div class="w-10 h-10 rounded-lg bg-signal2/10 text-signal2 flex items-center justify-center"><i class="fas fa-file-contract"></i></div>
-                    <h3 class="font-mono font-bold text-ink">cloud_and_grc/</h3>
+                    <h3 class="font-mono font-bold text-ink">Cloud & governance</h3>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <span class="chip">AWS (S3, IAM, EC2)</span><span class="chip">Cloud Security (CSPM)</span>
@@ -571,22 +676,25 @@
     <!-- Projects (horizontal scroll retained) -->
     <section id="projects" class="py-24">
         <div class="max-w-7xl mx-auto px-6 mb-10 reveal">
-            <div class="font-mono text-signal text-xs mb-3">$ ls -la ~/projects</div>
-            <h2 class="text-3xl md:text-5xl font-mono font-bold tracking-tight text-ink" data-scramble>Selected Projects.</h2>
-            <p class="text-dim mt-3 font-mono text-sm">scroll to explore <i class="fas fa-arrow-right ml-1"></i></p>
+            <div class="font-mono text-signal text-xs mb-3 uppercase tracking-[.15em]">Selected work</div>
+            <h2 class="text-3xl md:text-5xl font-mono font-bold tracking-tight text-ink">Selected projects.</h2>
+            <p class="text-dim mt-3 text-sm">A selection of security engineering, detection, and AI projects.</p>
         </div>
 
-        <div class="horizontal-scroll-wrapper">
-            <div class="horizontal-scroll-container">
+        <div class="project-showcase">
+            <div class="project-grid">
 
-                <div class="project-card tilt-card term rounded-2xl overflow-hidden flex flex-col justify-between border-signal/30" style="border-width:1px;">
-                    <div class="term-bar">
-                        <span class="term-dot bg-[#ff5f57]"></span><span class="term-dot bg-[#febc2e]"></span><span class="term-dot bg-[#28c840]"></span>
-                        <span class="ml-2 text-[11px] font-mono text-signal">final_year_project.py</span>
-                    </div>
+                <div class="project-card term rounded-2xl overflow-hidden flex flex-col justify-between border-signal/30" style="border-width:1px;">
+                    <div class="project-meta">CAPSTONE <span>·</span> AI / DETECTION</div>
                     <div class="p-7 flex-1">
                         <div class="w-14 h-14 rounded-xl bg-panel2 flex items-center justify-center text-2xl mb-6"><i class="fas fa-satellite-dish text-signal"></i></div>
                         <h3 class="text-xl font-mono font-bold text-ink mb-3">AI-IDS: Real-Time Network Intrusion Detection Platform</h3>
+                        <div class="project-flow" role="img" aria-label="AI-IDS architecture: packet capture flows into dual detection, AI analysis, and an ATT&CK-mapped report">
+                            <div class="flow-step"><span class="flow-node"></span><span class="flow-label">CAPTURE</span><span class="flow-detail">Scapy</span></div>
+                            <div class="flow-step"><span class="flow-node"></span><span class="flow-label">DETECT</span><span class="flow-detail">XGBoost + rules</span></div>
+                            <div class="flow-step"><span class="flow-node"></span><span class="flow-label">ANALYZE</span><span class="flow-detail">LLaMA 3.3</span></div>
+                            <div class="flow-step"><span class="flow-node"></span><span class="flow-label">EXPLAIN</span><span class="flow-detail">ATT&CK report</span></div>
+                        </div>
                         <p class="text-dim text-sm leading-relaxed mb-5">An AI-based intrusion detection system that explains threats instead of just flagging them. Dual-layer detection (XGBoost classifier + behavioral rule engine) feeds a Groq/LLaMA 3.3 70B layer that generates MITRE ATT&CK-mapped forensic reports, predicts follow-on attacks, and answers plain-English questions via a real-time WebSocket dashboard.</p>
                         <div class="flex flex-wrap gap-2">
                             <span class="chip">Scapy</span><span class="chip">XGBoost</span><span class="chip">Groq / LLaMA 3.3 70B</span><span class="chip">Flask WebSockets</span><span class="chip">MITRE ATT&CK</span>
@@ -595,11 +703,8 @@
                     <a href="https://github.com/Muhammed-Sakir-k" target="_blank" data-cursor class="m-5 mt-0 flex items-center justify-center py-3 rounded-lg bg-signal text-ink font-mono font-bold text-sm hover:bg-signal2 transition-colors">view_source <i class="fab fa-github ml-2"></i></a>
                 </div>
 
-                <div class="project-card tilt-card term rounded-2xl overflow-hidden flex flex-col justify-between border-signal2/30" style="border-width:1px;">
-                    <div class="term-bar">
-                        <span class="term-dot bg-[#ff5f57]"></span><span class="term-dot bg-[#febc2e]"></span><span class="term-dot bg-[#28c840]"></span>
-                        <span class="ml-2 text-[11px] font-mono text-signal2">llm_security_platform.py</span>
-                    </div>
+                <div class="project-card term rounded-2xl overflow-hidden flex flex-col justify-between border-signal2/30" style="border-width:1px;">
+                    <div class="project-meta">AI SECURITY <span>·</span> RESEARCH</div>
                     <div class="p-7 flex-1">
                         <div class="w-14 h-14 rounded-xl bg-panel2 flex items-center justify-center text-2xl mb-6"><i class="fas fa-user-secret text-signal2"></i></div>
                         <h3 class="text-xl font-mono font-bold text-ink mb-3">AI-Powered LLM Security Research & Pentest Platform</h3>
@@ -611,11 +716,8 @@
                     <a href="https://github.com/Muhammed-Sakir-k" target="_blank" data-cursor class="m-5 mt-0 flex items-center justify-center py-3 rounded-lg bg-ink text-void font-mono font-bold text-sm hover:bg-signal transition-colors">view_source <i class="fab fa-github ml-2"></i></a>
                 </div>
 
-                <div class="project-card tilt-card term rounded-2xl overflow-hidden flex flex-col justify-between">
-                    <div class="term-bar">
-                        <span class="term-dot bg-[#ff5f57]"></span><span class="term-dot bg-[#febc2e]"></span><span class="term-dot bg-[#28c840]"></span>
-                        <span class="ml-2 text-[11px] font-mono text-dim">xsiem_dashboard.js</span>
-                    </div>
+                <div class="project-card term rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div class="project-meta">SOC <span>·</span> DETECTION ENGINEERING</div>
                     <div class="p-7 flex-1">
                         <div class="w-14 h-14 rounded-xl bg-panel2 flex items-center justify-center text-2xl mb-6"><i class="fas fa-chart-line text-signal2"></i></div>
                         <h3 class="text-xl font-mono font-bold text-ink mb-3">XSiem — SIEM Detection Engineering & SOC Platform</h3>
@@ -625,11 +727,8 @@
                     <a href="https://github.com/Muhammed-Sakir-k/xsiem" target="_blank" data-cursor class="m-5 mt-0 flex items-center justify-center py-3 rounded-lg bg-ink text-void font-mono font-bold text-sm hover:bg-signal transition-colors">view_source <i class="fab fa-github ml-2"></i></a>
                 </div>
 
-                <div class="project-card tilt-card term rounded-2xl overflow-hidden flex flex-col justify-between">
-                    <div class="term-bar">
-                        <span class="term-dot bg-[#ff5f57]"></span><span class="term-dot bg-[#febc2e]"></span><span class="term-dot bg-[#28c840]"></span>
-                        <span class="ml-2 text-[11px] font-mono text-dim">aws_cspm.sh</span>
-                    </div>
+                <div class="project-card term rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div class="project-meta">CLOUD <span>·</span> SECURITY ASSESSMENT</div>
                     <div class="p-7 flex-1">
                         <div class="w-14 h-14 rounded-xl bg-panel2 flex items-center justify-center text-2xl mb-6"><i class="fab fa-aws text-warn"></i></div>
                         <h3 class="text-xl font-mono font-bold text-ink mb-3">AWS Cloud Security Posture Assessment (CSPM)</h3>
@@ -639,11 +738,8 @@
                     <a href="https://github.com/Muhammed-Sakir-k" target="_blank" data-cursor class="m-5 mt-0 flex items-center justify-center py-3 rounded-lg bg-ink text-void font-mono font-bold text-sm hover:bg-signal transition-colors">view_source <i class="fab fa-github ml-2"></i></a>
                 </div>
 
-                <div class="project-card tilt-card term rounded-2xl overflow-hidden flex flex-col justify-between">
-                    <div class="term-bar">
-                        <span class="term-dot bg-[#ff5f57]"></span><span class="term-dot bg-[#febc2e]"></span><span class="term-dot bg-[#28c840]"></span>
-                        <span class="ml-2 text-[11px] font-mono text-dim">phishalert.js</span>
-                    </div>
+                <div class="project-card term rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div class="project-meta">BROWSER SECURITY <span>·</span> DETECTION</div>
                     <div class="p-7 flex-1">
                         <div class="w-14 h-14 rounded-xl bg-panel2 flex items-center justify-center text-2xl mb-6"><i class="fas fa-shield-virus text-signal"></i></div>
                         <h3 class="text-xl font-mono font-bold text-ink mb-3">PhishAlert — Real-Time Phishing & IOC Detection</h3>
@@ -653,11 +749,8 @@
                     <a href="https://github.com/Muhammed-Sakir-k/PhishAlert" target="_blank" data-cursor class="m-5 mt-0 flex items-center justify-center py-3 rounded-lg bg-ink text-void font-mono font-bold text-sm hover:bg-signal transition-colors">view_source <i class="fab fa-github ml-2"></i></a>
                 </div>
 
-                <div class="project-card tilt-card term rounded-2xl overflow-hidden flex flex-col justify-between">
-                    <div class="term-bar">
-                        <span class="term-dot bg-[#ff5f57]"></span><span class="term-dot bg-[#febc2e]"></span><span class="term-dot bg-[#28c840]"></span>
-                        <span class="ml-2 text-[11px] font-mono text-dim">costiq.py</span>
-                    </div>
+                <div class="project-card term rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div class="project-meta">FULL-STACK <span>·</span> PRODUCT</div>
                     <div class="p-7 flex-1">
                         <div class="w-14 h-14 rounded-xl bg-panel2 flex items-center justify-center text-2xl mb-6"><i class="fas fa-shopping-cart text-signal"></i></div>
                         <h3 class="text-xl font-mono font-bold text-ink mb-3">CostIQ Platform</h3>
@@ -675,15 +768,11 @@
     <section id="creds" class="py-24 px-6 relative z-10">
         <div class="max-w-4xl mx-auto">
             <div class="mb-10 reveal">
-                <div class="font-mono text-signal text-xs mb-3">$ tail -f certifications.log</div>
-                <h2 class="text-3xl md:text-5xl font-mono font-bold tracking-tight text-ink" data-scramble>Certifications.</h2>
+                <div class="font-mono text-signal text-xs mb-3 uppercase tracking-[.15em]">Credentials</div>
+                <h2 class="text-3xl md:text-5xl font-mono font-bold tracking-tight text-ink">Certifications.</h2>
             </div>
 
             <div class="term rounded-xl overflow-hidden reveal">
-                <div class="term-bar">
-                    <span class="term-dot bg-[#ff5f57]"></span><span class="term-dot bg-[#febc2e]"></span><span class="term-dot bg-[#28c840]"></span>
-                    <span class="ml-2 text-[11px] font-mono text-dim">certifications.log</span>
-                </div>
                 <div class="p-6 sm:p-8 font-mono text-[13px] leading-loose" id="certLog">
                     <div class="log-line" data-status="OK" data-date="SEP 2026">Certified Ethical Hacker (CEH v13) — EC-Council</div>
                     <div class="log-line" data-status="OK" data-date="APR 2026">Certified Blue Team Practitioner (CBTP) — The SecOps Group</div>
@@ -699,7 +788,6 @@
                     <div class="log-line" data-status="OK" data-date="AUG 2025">Python Essentials 1 — Cisco Networking Academy</div>
                     <div class="log-line" data-status="OK" data-date="JUL 2025">Networking Basics — Cisco Networking Academy</div>
                     <div class="log-line" data-status="OK" data-date="JUL 2025">Intro to Cybersecurity — Cisco Networking Academy</div>
-                    <div class="mt-3 text-dim">&gt; <span class="blk-cursor"></span></div>
                 </div>
             </div>
         </div>
@@ -710,7 +798,7 @@
         <div class="max-w-7xl mx-auto">
             <div class="grid md:grid-cols-4 gap-12 mb-20 relative">
                 <div>
-                    <h4 class="text-[11px] font-mono text-dim mb-6">// overview</h4>
+                    <h4 class="text-[11px] font-mono text-dim mb-6 uppercase tracking-[.15em]">Explore</h4>
                     <ul class="space-y-3 font-mono text-sm">
                         <li><a href="#" class="hover:text-signal transition-colors" data-cursor>home</a></li>
                         <li><a href="#about" class="hover:text-signal transition-colors" data-cursor>about</a></li>
@@ -721,14 +809,14 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-[11px] font-mono text-dim mb-6">// expertise</h4>
+                    <h4 class="text-[11px] font-mono text-dim mb-6 uppercase tracking-[.15em]">Focus areas</h4>
                     <ul class="space-y-3 text-dim font-mono text-sm">
                         <li>Offensive Security</li><li>SOC Analysis</li><li>Threat Hunting</li>
                         <li>AI / LLM Security</li><li>Cloud Security (AWS)</li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-[11px] font-mono text-dim mb-6">// socials</h4>
+                    <h4 class="text-[11px] font-mono text-dim mb-6 uppercase tracking-[.15em]">Elsewhere</h4>
                     <ul class="space-y-3 font-mono text-sm">
                         <li><a href="https://github.com/Muhammed-Sakir-k" target="_blank" class="hover:text-signal text-dim transition-colors flex items-center gap-2" data-cursor><i class="fab fa-github"></i> github</a></li>
                         <li><a href="https://linkedin.com/in/muhammed-sakir-k" target="_blank" class="hover:text-signal2 text-dim transition-colors flex items-center gap-2" data-cursor><i class="fab fa-linkedin"></i> linkedin</a></li>
@@ -736,7 +824,7 @@
                     </ul>
                 </div>
                 <div class="md:col-span-1 flex flex-col justify-start md:justify-end items-start md:items-end text-left md:text-right">
-                    <div class="text-[11px] font-mono text-signal mb-3">// connection open</div>
+                    <div class="text-[11px] font-mono text-signal mb-3 uppercase tracking-[.15em]">Let’s connect</div>
                     <a href="mailto:muhammedsakir.26.career@gmail.com" data-cursor
                         class="text-xl md:text-2xl font-mono font-bold tracking-tight hover:text-signal transition-colors block mb-6 leading-tight text-ink">muhammedsakir<br>.26.career<br>@gmail.com</a>
                     <div class="flex gap-3">
@@ -746,7 +834,7 @@
                 </div>
             </div>
             <div class="pt-8 border-t border-line flex flex-col-reverse md:flex-row justify-between items-center text-dim text-xs font-mono">
-                <p class="mt-4 md:mt-0">© 2026 Sakir — connection terminated gracefully.</p>
+                <p class="mt-4 md:mt-0">© 2026 Muhammed Sakir K</p>
                 <a href="#" data-cursor class="w-11 h-11 rounded-full term flex items-center justify-center hover:border-signal hover:text-signal transition-colors group">
                     <i class="fas fa-arrow-up group-hover:-translate-y-1 transition-transform"></i>
                 </a>
@@ -754,130 +842,10 @@
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script>
     (function() {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const isCoarse = window.matchMedia('(pointer: coarse)').matches;
-
-        /* ---------------- Custom cursor ---------------- */
-        if (!isCoarse) {
-            const dot = document.getElementById('curDot');
-            const ring = document.getElementById('curRing');
-            let mx = 0, my = 0, rx = 0, ry = 0;
-            window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
-            function loop() { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); }
-            loop();
-            document.querySelectorAll('a, button, [data-cursor]').forEach(el => {
-                el.addEventListener('mouseenter', () => ring.classList.add('active'));
-                el.addEventListener('mouseleave', () => ring.classList.remove('active'));
-            });
-        }
-
-        /* ---------------- Hero photo 3D tilt + floating icon parallax ---------------- */
-        const heroPhotoTilt = document.getElementById('heroPhotoTilt');
-        if (!isCoarse && !reduceMotion) {
-            document.addEventListener('mousemove', e => {
-                const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-                const px = (e.clientX - cx) / cx, py = (e.clientY - cy) / cy;
-                if (heroPhotoTilt) heroPhotoTilt.style.transform = `perspective(700px) rotateY(${px * 12}deg) rotateX(${-py * 12}deg)`;
-                document.querySelectorAll('.float-icon').forEach(el => {
-                    const depth = parseFloat(el.dataset.depth || 0.3);
-                    el.style.transform = `translate(${px * depth * 40}px, ${py * depth * 40}px)`;
-                });
-            });
-        }
-
-        /* ---------------- Hero entrance (independent of terminal) ---------------- */
-        const heroReveal = document.getElementById('heroReveal');
-        const glitchTitle = document.getElementById('glitchTitle');
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                if (glitchTitle) {
-                    glitchTitle.classList.add('glitch-active');
-                    setTimeout(() => glitchTitle.classList.remove('glitch-active'), 500);
-                }
-            }, 300);
-        });
-
-        /* ---------------- Network canvas background ---------------- */
-        const canvas = document.getElementById('net-canvas');
-        const ctx = canvas.getContext('2d');
-        let w, h, nodes = [];
-        const isMobile = window.innerWidth < 768;
-        const NODE_COUNT = isMobile ? 34 : 80;
-        const LINK_DIST = isMobile ? 110 : 150;
-
-        function resize() {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
-        }
-        resize();
-        window.addEventListener('resize', resize);
-
-        for (let i = 0; i < NODE_COUNT; i++) {
-            nodes.push({
-                x: Math.random() * w, y: Math.random() * h,
-                vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
-            });
-        }
-
-        let mouseX = -9999, mouseY = -9999;
-        window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
-
-        let packet = null;
-        function spawnPacket() {
-            if (nodes.length < 2) return;
-            const a = nodes[Math.floor(Math.random() * nodes.length)];
-            const candidates = nodes.filter(n => n !== a && Math.hypot(n.x - a.x, n.y - a.y) < LINK_DIST);
-            if (!candidates.length) return;
-            const b = candidates[Math.floor(Math.random() * candidates.length)];
-            packet = { a, b, t: 0 };
-        }
-        setInterval(spawnPacket, 2600);
-
-        function drawFrame() {
-            ctx.clearRect(0, 0, w, h);
-            for (let n of nodes) {
-                if (!reduceMotion) {
-                    n.x += n.vx; n.y += n.vy;
-                    const dx = n.x - mouseX, dy = n.y - mouseY;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < 120) { n.x += dx / dist * 0.6; n.y += dy / dist * 0.6; }
-                    if (n.x < 0 || n.x > w) n.vx *= -1;
-                    if (n.y < 0 || n.y > h) n.vy *= -1;
-                }
-            }
-            for (let i = 0; i < nodes.length; i++) {
-                for (let j = i + 1; j < nodes.length; j++) {
-                    const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
-                    if (d < LINK_DIST) {
-                        ctx.strokeStyle = `rgba(2,183,234,${0.14 * (1 - d / LINK_DIST)})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
-                    }
-                }
-            }
-            for (let n of nodes) {
-                ctx.fillStyle = 'rgba(158,204,59,0.55)';
-                ctx.beginPath(); ctx.arc(n.x, n.y, 1.6, 0, Math.PI * 2); ctx.fill();
-            }
-            if (packet && !reduceMotion) {
-                packet.t += 0.02;
-                if (packet.t >= 1) { packet = null; }
-                else {
-                    const px = packet.a.x + (packet.b.x - packet.a.x) * packet.t;
-                    const py = packet.a.y + (packet.b.y - packet.a.y) * packet.t;
-                    ctx.fillStyle = '#02b7ea';
-                    ctx.shadowColor = '#02b7ea'; ctx.shadowBlur = 8;
-                    ctx.beginPath(); ctx.arc(px, py, 2.6, 0, Math.PI * 2); ctx.fill();
-                    ctx.shadowBlur = 0;
-                }
-            }
-            requestAnimationFrame(drawFrame);
-        }
-        drawFrame();
 
         /* ---------------- Boot sequence typing ---------------- */
         const bootLines = [
@@ -1111,22 +1079,6 @@
         termModalBackdrop.addEventListener('click', closeTerminal);
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTerminal(); });
 
-        /* ---------------- Counters ---------------- */
-        function animateCounters() {
-            document.querySelectorAll('.counter').forEach(el => {
-                const target = parseInt(el.dataset.target, 10);
-                if (reduceMotion) { el.textContent = target; return; }
-                let cur = 0;
-                const step = Math.max(1, Math.ceil(target / 40));
-                const t = setInterval(() => {
-                    cur += step;
-                    if (cur >= target) { cur = target; clearInterval(t); }
-                    el.textContent = cur;
-                }, 30);
-            });
-        }
-        setTimeout(animateCounters, 1400);
-
         /* ---------------- Reveal on scroll ---------------- */
         const io = new IntersectionObserver(entries => {
             entries.forEach(entry => {
@@ -1135,53 +1087,13 @@
         }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
         document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-        /* ---------------- Text scramble ---------------- */
-        class TextScramble {
-            constructor(el) { this.el = el; this.chars = '!<>-_\\/[]{}=+*^?#01'; }
-            setText(newText) {
-                const oldText = this.el.textContent;
-                const length = Math.max(oldText.length, newText.length);
-                this.queue = [];
-                for (let i = 0; i < length; i++) {
-                    const from = oldText[i] || '';
-                    const to = newText[i] || '';
-                    const start = Math.floor(Math.random() * 18);
-                    const end = start + Math.floor(Math.random() * 18);
-                    this.queue.push({ from, to, start, end });
-                }
-                cancelAnimationFrame(this.frameReq);
-                this.frame = 0;
-                this.update();
-            }
-            update() {
-                let output = '', complete = 0;
-                for (let i = 0; i < this.queue.length; i++) {
-                    let { from, to, start, end, char } = this.queue[i];
-                    if (this.frame >= end) { complete++; output += to; }
-                    else if (this.frame >= start) {
-                        if (!char || Math.random() < 0.3) { char = this.chars[Math.floor(Math.random() * this.chars.length)]; this.queue[i].char = char; }
-                        output += `<span style="color:#9ecc3b;opacity:.85">${char}</span>`;
-                    } else output += from;
-                }
-                this.el.innerHTML = output;
-                if (complete === this.queue.length) return;
-                this.frameReq = requestAnimationFrame(this.update.bind(this));
-                this.frame++;
-            }
-        }
-
-        if (!reduceMotion) {
-            document.querySelectorAll('[data-scramble]').forEach(el => {
-                const original = el.textContent;
-                const fx = new TextScramble(el);
-                const obs = new IntersectionObserver(entries => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) { fx.setText(original); obs.unobserve(el); }
-                    });
-                }, { threshold: 0.4 });
-                obs.observe(el);
+        /* ---------------- Career trace active milestone ---------------- */
+        const traceObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                entry.target.classList.toggle('trace-current', entry.isIntersecting);
             });
-        }
+        }, { threshold: 0, rootMargin: '-38% 0px -38% 0px' });
+        document.querySelectorAll('.trace-entry').forEach(el => traceObserver.observe(el));
 
         /* ---------------- Cert log stagger reveal ---------------- */
         const certLines = document.querySelectorAll('#certLog .log-line');
@@ -1206,33 +1118,6 @@
         }, { threshold: 0.2 });
         certObs.observe(document.getElementById('certLog'));
 
-        /* ---------------- Project card 3D tilt ---------------- */
-        if (!isCoarse) {
-            document.querySelectorAll('.tilt-card').forEach(card => {
-                card.addEventListener('mousemove', e => {
-                    const r = card.getBoundingClientRect();
-                    const px = (e.clientX - r.left) / r.width - 0.5;
-                    const py = (e.clientY - r.top) / r.height - 0.5;
-                    card.style.transform = `perspective(900px) rotateY(${px * 8}deg) rotateX(${-py * 8}deg) translateY(-4px)`;
-                });
-                card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(900px) rotateY(0) rotateX(0) translateY(0)'; });
-            });
-        }
-
-        /* ---------------- GSAP horizontal scroll ---------------- */
-        gsap.registerPlugin(ScrollTrigger);
-        let mm = gsap.matchMedia();
-        mm.add("(min-width: 768px)", () => {
-            const container = document.querySelector(".horizontal-scroll-container");
-            const wrapper = document.querySelector(".horizontal-scroll-wrapper");
-            if (container && wrapper) {
-                let scrollWidth = container.scrollWidth - window.innerWidth + (window.innerWidth * 0.1);
-                gsap.to(container, {
-                    x: -scrollWidth, ease: "none",
-                    scrollTrigger: { trigger: wrapper, pin: true, scrub: 1, end: () => "+=" + scrollWidth, invalidateOnRefresh: true }
-                });
-            }
-        });
     })();
     </script>
 </body>
