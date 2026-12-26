@@ -622,7 +622,7 @@
                             <p>A real-time network intrusion detection platform combining an XGBoost classifier with a behavioral rule engine. An LLM analysis layer produces MITRE ATT&amp;CK-mapped forensic reports, predicts follow-on attacks, and supports plain-English investigation through a WebSocket dashboard.</p>
                             <div class="case-label">Investigation flow</div>
                             <div class="tags"><span class="tag">Scapy</span><span class="tag">XGBoost</span><span class="tag">Groq / LLaMA 3.3</span><span class="tag">Flask WebSockets</span><span class="tag">MITRE ATT&amp;CK</span></div>
-                            <a class="case-link" href="https://github.com/Muhammed-Sakir-k" target="_blank" rel="noreferrer">Explore my GitHub <span aria-hidden="true">&nearr;</span></a>
+                            <a class="case-link" href="https://github.com/Muhammed-Sakir-k/AI-IDS" target="_blank" rel="noreferrer">View AI-IDS on GitHub <span aria-hidden="true">&nearr;</span></a>
                         </div>
                         <div class="case-diagram" role="img" aria-label="Illustrative AI-IDS workflow: capture network packets, detect with machine learning and rules, analyze with an LLM, and produce an ATT&CK-mapped report">
                             <div class="diagram-caption"><span>AI-IDS / SYSTEM VIEW</span><span>CONCEPTUAL FLOW</span></div>
@@ -637,8 +637,33 @@
                         </div>
                     </article>
 
+                    <article class="case case-feature reveal">
+                        <div>
+                            <div class="case-topline"><span class="case-index">CASE 02</span><span class="case-type">Web3 / Security tooling</span></div>
+                            <h3>ColdRevoke — audit wallet approvals without connecting a wallet.</h3>
+                            <p>An air-gapped, read-only tool that audits ERC-20 and ERC-721 token approvals across Ethereum, Polygon, Arbitrum, Base, BNB Chain, and Avalanche. It never asks for a wallet connection, signature, or seed phrase — it reads public allowance data over JSON-RPC, scores wallet exposure (0–100), and renders an unsigned EIP-681 revocation request as a QR code your phone or hardware wallet signs independently.</p>
+                            <div class="case-label">Safe revocation flow</div>
+                            <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">JSON-RPC</span><span class="tag">EIP-681</span><span class="tag">Multi-chain</span></div>
+                            <div style="display:flex;flex-wrap:wrap;gap:18px">
+                                <a class="case-link" href="https://coldrevoke.streamlit.app/" target="_blank" rel="noreferrer">Open live app <span aria-hidden="true">&nearr;</span></a>
+                                <a class="case-link" href="https://github.com/Muhammed-Sakir-k/ColdRevoke" target="_blank" rel="noreferrer">View ColdRevoke on GitHub <span aria-hidden="true">&nearr;</span></a>
+                            </div>
+                        </div>
+                        <div class="case-diagram" role="img" aria-label="ColdRevoke workflow: enter a public address, audit allowances over JSON-RPC, generate an unsigned EIP-681 QR code, and sign it on your own wallet">
+                            <div class="diagram-caption"><span>COLDREVOKE / SYSTEM VIEW</span><span>READ-ONLY FLOW</span></div>
+                            <span class="diagram-packet" aria-hidden="true"></span>
+                            <div class="diagram-flow">
+                                <div class="diagram-step"><span class="diagram-dot">01</span><span class="diagram-name">INPUT</span><span class="diagram-sub">Public address</span></div>
+                                <div class="diagram-step"><span class="diagram-dot">02</span><span class="diagram-name">AUDIT</span><span class="diagram-sub">JSON-RPC reads</span></div>
+                                <div class="diagram-step"><span class="diagram-dot">03</span><span class="diagram-name">IDENTIFY</span><span class="diagram-sub">Flagged approvals</span></div>
+                                <div class="diagram-step"><span class="diagram-dot">04</span><span class="diagram-name">REVOKE</span><span class="diagram-sub">EIP-681 QR</span></div>
+                            </div>
+                            <div class="diagram-result">OUTPUT &nbsp; Unsigned revocation QR — signed on-device, never by the server</div>
+                        </div>
+                    </article>
+
                     <article class="case case-dark case-wide reveal">
-                        <div class="case-topline"><span class="case-index">CASE 02</span><span class="case-type">SOC / Detection</span></div>
+                        <div class="case-topline"><span class="case-index">CASE 03</span><span class="case-type">SOC / Detection</span></div>
                         <h3>XSiem — detection engineering from the ground up.</h3>
                         <p>Built a Wazuh-based SIEM, mapped detection rules to MITRE ATT&amp;CK, and simulated adversarial activity to validate detection coverage. React and OpenSearch dashboards support alert investigation and compliance reporting.</p>
                         <div class="case-label">Evidence</div>
@@ -648,19 +673,12 @@
                     </article>
 
                     <article class="case case-narrow reveal">
-                        <div class="case-topline"><span class="case-index">CASE 03</span><span class="case-type">AI / LLM security</span></div>
-                        <h3>Test the model. Make the risk actionable.</h3>
-                        <p>An LLM security research platform for prompt injection, model evasion, and adversarial testing aligned to OWASP LLM Top 10 and PTES. Generates CVSS-scored findings and remediation guidance, with local Ollama inference for offline analysis.</p>
-                        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">OWASP LLM</span><span class="tag">Burp Suite</span></div>
-                        <a class="case-link" href="https://github.com/Muhammed-Sakir-k" target="_blank" rel="noreferrer">Explore my GitHub <span aria-hidden="true">&nearr;</span></a>
-                    </article>
-
-                    <article class="case case-narrow reveal">
                         <div class="case-topline"><span class="case-index">CASE 04</span><span class="case-type">Cloud / Assessment</span></div>
                         <h3>Find cloud misconfigurations before they become incidents.</h3>
                         <p>Assessed AWS infrastructure with Prowler v3, identifying Critical and High findings across 14 automated checks and producing HTML, JSON-OCSF, and CSV reports aligned to NIST and ISO 27001.</p>
                         <div class="tags"><span class="tag">Prowler v3</span><span class="tag">AWS CLI</span><span class="tag">S3 / IAM / EC2</span><span class="tag">NIST</span></div>
-                        <a class="case-link" href="https://github.com/Muhammed-Sakir-k" target="_blank" rel="noreferrer">Explore my GitHub <span aria-hidden="true">&nearr;</span></a>
+                        <div class="case-label">Status</div>
+                        <p>Assessment engagement — findings report available on request.</p>
                     </article>
 
                     <article class="case case-wide reveal">
@@ -668,7 +686,8 @@
                         <h3>PhishAlert — surface phishing behavior in real time.</h3>
                         <p>A browser extension that surfaces phishing indicators, credential-harvesting attempts, and malicious script injection.</p>
                         <div class="tags"><span class="tag">JavaScript</span><span class="tag">Chrome Extension API</span><span class="tag">IOC analysis</span></div>
-                        <a class="case-link" href="https://github.com/Muhammed-Sakir-k/PhishAlert" target="_blank" rel="noreferrer">View PhishAlert <span aria-hidden="true">&nearr;</span></a>
+                        <div class="case-label">Status</div>
+                        <p>Private build — available to walk through on request.</p>
                     </article>
 
                     <article class="case case-narrow reveal">
@@ -677,6 +696,14 @@
                         <p>A price comparison platform with secure scraping, historical price tracking, trend visualization, and smart alerts across Amazon, Flipkart, and JioMart.</p>
                         <div class="tags"><span class="tag">Python / Flask</span><span class="tag">SQLite</span><span class="tag">Chart.js</span></div>
                         <a class="case-link" href="https://github.com/Muhammed-Sakir-k/CostIQ" target="_blank" rel="noreferrer">View CostIQ <span aria-hidden="true">&nearr;</span></a>
+                    </article>
+
+                    <article class="case case-wide reveal">
+                        <div class="case-topline"><span class="case-index">CASE 07</span><span class="case-type">AI / Productivity</span></div>
+                        <h3>AI Meeting Assistant — turn recordings into decisions.</h3>
+                        <p>An AI-powered meeting documentation system that transcribes audio with Whisper in English and Malayalam, summarizes discussions, and extracts action items, questions, and sentiment. Ships with a FastAPI backend, React dashboard, search, and PDF/DOCX report export.</p>
+                        <div class="tags"><span class="tag">Whisper</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">SQLite / MySQL</span><span class="tag">Celery / Redis</span></div>
+                        <a class="case-link" href="https://github.com/Muhammed-Sakir-k/AI_Meeting_Assistant" target="_blank" rel="noreferrer">View AI Meeting Assistant on GitHub <span aria-hidden="true">&nearr;</span></a>
                     </article>
                 </div>
             </div>
